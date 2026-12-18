@@ -173,6 +173,90 @@
     });
   }
 
+  /* ---------- 加入 HIGO ---------- */
+  var joinCard = document.getElementById("joinCard");
+  var joinName = document.getElementById("joinName");
+  var joinBtn = document.getElementById("joinBtn");
+  var joinReset = document.getElementById("joinReset");
+  var joinHint = document.getElementById("joinHint");
+  var originPick = document.getElementById("originPick");
+  var jcName = document.getElementById("jcName");
+  var jcOrigin = document.getElementById("jcOrigin");
+  var jcAvatar = document.getElementById("jcAvatar");
+  var jcNo = document.getElementById("jcNo");
+  var jcDate = document.getElementById("jcDate");
+
+  var ORIGINS = {
+    monkey: { name: "不懂事的猴子", short: "猴", avatar: "猴", hint: "欢迎，你本来就是我们中最常见的物种。" },
+    fruit: { name: "水果上的蛆", short: "蛆", avatar: "蛆", hint: "欢迎，敢于自嘲的人通常过得更快乐。" },
+    dev: { name: "眼里有光的开发者", short: "开", avatar: "{ }", hint: "欢迎，愿你的构建永远通过。" }
+  };
+  var pickedOrigin = "monkey";
+  var joined = false;
+
+  if (originPick) {
+    originPick.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-origin]");
+      if (!b) return;
+      pickedOrigin = b.dataset.origin;
+      Array.prototype.forEach.call(originPick.children, function (c) {
+        c.classList.toggle("on", c === b);
+      });
+      if (!joined && jcOrigin) jcOrigin.textContent = "出身：" + ORIGINS[pickedOrigin].name;
+    });
+  }
+
+  function memberNo() {
+    return String(Math.floor(Math.random() * 9000000) + 1000000);
+  }
+
+  function joinHigo() {
+    if (!joinName || !joinCard) return;
+    var raw = joinName.value.trim();
+    if (!raw) {
+      joinName.focus();
+      joinName.placeholder = "不填也能入会，但填了更像回事 😌";
+      return;
+    }
+    var o = ORIGINS[pickedOrigin];
+    joined = true;
+    jcName.textContent = raw;
+    jcOrigin.textContent = "出身：" + o.name;
+    jcAvatar.textContent = o.avatar;
+    jcAvatar.className = "jc-avatar " + pickedOrigin;
+    jcNo.textContent = "No. " + memberNo();
+    var d = new Date();
+    jcDate.textContent = d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0") + " · 入会";
+    joinCard.classList.remove("issued");
+    void joinCard.offsetWidth;
+    joinCard.classList.add("issued");
+    if (joinHint) joinHint.textContent = "入会成功。" + o.hint + " 会员卡仅在本页面有效，但它代表的态度可以带走。";
+  }
+
+  if (joinBtn) joinBtn.addEventListener("click", joinHigo);
+  if (joinName) {
+    joinName.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") joinHigo();
+    });
+    joinName.addEventListener("input", function () {
+      joinName.placeholder = "比如：猴哥 / 果蛆 / 阿蒙";
+    });
+  }
+  if (joinReset) {
+    joinReset.addEventListener("click", function () {
+      joined = false;
+      if (joinName) joinName.value = "";
+      if (jcName) jcName.textContent = "你的 HIGO 代号";
+      if (jcOrigin) jcOrigin.textContent = "出身：" + ORIGINS[pickedOrigin].name;
+      if (jcAvatar) { jcAvatar.textContent = "?"; jcAvatar.className = "jc-avatar"; }
+      if (jcNo) jcNo.textContent = "No. 0000000";
+      if (jcDate) jcDate.textContent = "2026 · 入会";
+      if (joinCard) joinCard.classList.remove("issued");
+      if (joinHint) joinHint.textContent = "已清空，随时可以再来一次。";
+      if (joinName) joinName.focus();
+    });
+  }
+
   /* ---------- 超级终端 ---------- */
   var nodes = Array.prototype.slice.call(document.querySelectorAll(".node"));
   var hub = document.querySelector(".hub");
