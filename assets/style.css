@@ -615,14 +615,11 @@ b, em { font-style: normal; }
   background: var(--ink);
   color: var(--paper);
   margin-top: 0;
-  padding-inline: 0;
 }
 .sec-dark > * { max-width: var(--maxw); margin-inline: auto; }
-.sec-dark .sec-head, .sec-dark .dev-wrap, .sec-dark .super-stage { padding-inline: 0; }
 .sec-tint {
   max-width: none;
   background: var(--paper-2);
-  padding-inline: 0;
 }
 .sec-tint > * { max-width: var(--maxw); margin-inline: auto; }
 
